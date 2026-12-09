@@ -1,0 +1,59 @@
+# WinOptimizador — o git guarda SÓ o que é do projeto: scripts, documentação,
+# relatórios, o estado original (_baseline) e os registros (_logs).
+# Esta pasta também abriga instaladores, jogos e ferramentas de terceiros
+# (dezenas de GB): tudo isso fica de fora. O estado do Windows em si é
+# protegido por ponto de restauração, _baseline e exportações .reg, não pelo git.
+
+# Ignora tudo na raiz...
+/*
+
+# ...e devolve o que é do projeto
+!/.gitignore
+!/*.ps1
+!/*.md
+!/*.bat
+!/prolasso.ini
+!/Gamesir Black Set.gamecontroller.amgp
+!/_lib/
+!/_baseline/
+!/_logs/
+!/_metricas/
+!/_analise_pc_atual/
+!/_auditoria/
+!/_incompleto/
+!/OBS/
+!/Win97/
+!/docs/
+!/testes/
+!/ferramentas/
+!/decisoes/
+
+# Arquivos temporários de teste: pasta própria, apagada no fim de cada teste
+/_tmp/
+_auditoria/tmp/
+
+# Travas para o GitHub (08/10/2026): nenhum binário de terceiros, instalador, imagem de disco ou vídeo entra no git,
+# mesmo dentro das pastas devolvidas acima (ex.: cópias do Backup-WOArquivo em _baseline\arquivos). O que já estava
+# rastreado antes desta regra continua rastreado (o .gitignore não tira arquivo do índice).
+*.exe
+*.dll
+*.msi
+*.msix
+*.zip
+*.7z
+*.cab
+*.iso
+*.wim
+*.esd
+*.vhd
+*.vhdx
+*.mkv
+*.mp4
+*.flv
+# Sincronizador com o GitHub (29/11/2026): marca do projeto e espelho da memória do Claude entram no git
+!/.sync-github.json
+!/memoria-claude/
+# caches que não são do projeto
+__pycache__/
+*.pyc
+ferramentas/kodak/*.diario.json
