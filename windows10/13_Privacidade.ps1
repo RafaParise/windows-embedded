@@ -169,7 +169,7 @@ try {
     # ------------------------------------------------------------------------
     Write-WOEtapa 'Decisões que NÃO são executadas no modo autônomo'
     Write-WOAdiado -Oque 'Bloquear contas Microsoft (política NoConnectedUser) / desvincular a conta do Windows' `
-        -PorQue 'A conta do Windows "passo" É uma Conta Microsoft (PrincipalSource=MicrosoftAccount). NoConnectedUser=3 impediria o próprio login; =1 pode quebrar logins MS em apps. Desvincular = converter para conta local, decisão sua e com efeito no login.' `
+        -PorQue 'A conta do Windows "SEU_USUARIO" É uma Conta Microsoft (PrincipalSource=MicrosoftAccount). NoConnectedUser=3 impediria o próprio login; =1 pode quebrar logins MS em apps. Desvincular = converter para conta local, decisão sua e com efeito no login.' `
         -ComoManual 'Configurações > Contas > Suas informações > "Entrar com uma conta local". Antes: anote a senha local que vai criar, confira que a conta escolar (Sala do Futuro) continua em "Acessar trabalho ou escola". Só depois, se quiser, secpol.msc > Diretivas Locais > Opções de Segurança > "Contas: bloquear contas da Microsoft" = "Os usuários não podem adicionar contas da Microsoft" (NUNCA a opção "não podem adicionar nem fazer logon" enquanto a conta for MS).'
 } finally {
     $codigo = Complete-WinOpt
